@@ -1,0 +1,78 @@
+header{gap:16px;flex-wrap:wrap}
+.brand{margin-right:auto;color:#073c33;letter-spacing:-.7px;font-size:28px}
+.brand svg{color:#be7924}
+.phones{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+.detail .phones{flex-basis:100%}
+.phones a{display:inline-flex;align-items:center;gap:6px;min-height:34px;white-space:nowrap;text-decoration:none;color:var(--gold);font-weight:700}
+.phones a:hover{text-decoration:underline}
+.hero{padding:40px 4% 50px;background:#00372e;border-radius:20px}
+.hero:before{background:radial-gradient(ellipse at 66% 92%,#146a57,transparent 54%),linear-gradient(100deg,#022d27,#075042 48%,#001917)}
+.hero .burst{filter:sepia(.65) saturate(1.5);width:51%;mask-image:linear-gradient(90deg,transparent,black 40%)}
+.hero .second{width:28%;right:25%;mask-image:radial-gradient(ellipse,black 30%,transparent 70%);opacity:.78}
+.kicker{color:#ffdb91;letter-spacing:2.2px}
+.hero h1{font-family:Georgia,serif;letter-spacing:-1.8px;font-weight:500;line-height:1.07;color:#fffaf1}
+.hero h1 em{color:#ffdc94}
+.hero p{max-width:min(44%,445px);color:#e3f2ec}
+#snow,.forest{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.forest{background:url('forest.svg') repeat-x bottom;background-size:auto 100%;top:auto;height:48px;opacity:.85}
+#snow i{display:block;position:absolute;top:-6px;aspect-ratio:1;border-radius:100%;background:white;opacity:.58;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,340px)}}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}}
+@keyframes pulseGlow{50%{opacity:.8}}
+@media(prefers-reduced-motion:no-preference){
+ .hero .burst:not(.second){animation:pulseGlow 5s ease-in-out infinite}
+ dialog[open]{animation:enter .22s ease-out}
+ article{transition:box-shadow .22s,transform .22s}
+ @media(hover:hover){article:hover{transform:translateY(-3px);box-shadow:0 9px 24px #11382b14}}
+}
+@media(prefers-reduced-motion:reduce){#snow{display:none}*{transition:none!important}}
+.code{color:#59746c}
+.money{color:#063e34}
+.photo{background:white}
+.like{color:#b64329}
+.play{border-radius:100px}
+article{border-radius:17px}
+.heart{z-index:1}
+.name:hover{color:#14755c}
+@media(max-width:820px){
+ .hero h1{max-width:58%}.hero p{max-width:54%}
+ .cluster{scrollbar-width:thin}
+ .cluster button{font-size:13px}
+ .hero{padding:26px 5% 42px}
+ .forest{height:36px}
+}
+@media(max-width:620px){
+ header{gap:10px}.brand{font-size:22px}
+ #contact{order:3;width:100%;font-size:14px;gap:0 6px;justify-content:space-between}
+ .phones a{font-variant-numeric:tabular-nums}
+ .phones svg{width:15px}
+ .hero .burst{width:54%;mask-image:linear-gradient(90deg,transparent,black 64%)}
+ .hero h1{font-size:34px;letter-spacing:-1px;max-width:65%}
+ .hero p{font-size:13px;max-width:62%}
+ .hero{padding:22px 5% 38px}
+ .kicker{font-size:10px;max-width:100%}
+ .money{font-size:19px}
+ .featured{padding:9px;font-size:13px}
+}
+
+/* Ночная тема */
+:root{color-scheme:dark;--gold:#ffda91;--panel:#19191b;--line:#343436}
+body{background:#0b0b0d;color:#faf8f3}
+.brand,.name{color:#faf8f3}
+.brand svg,.money,.text,#contact,.detail a:not(.primary),.name:hover{color:var(--gold)}
+.hero{background:#08090a;box-shadow:inset 0 0 0 1px #ffffff1c}
+.hero:before{background:radial-gradient(ellipse at 68% 115%,#18473e,transparent 56%),linear-gradient(105deg,#161718,#071816 60%,#080706)}
+.hero p{color:#e1e3df}
+.forest{filter:brightness(.37)}
+button,input,select,article,dialog{background:var(--panel);border-color:var(--line)}
+button:hover,select:hover,article:hover{border-color:#91784f}
+input::placeholder,small,.muted,.code,.spec{color:#bebec3}
+.name{background:transparent}
+.photo{background:white;overflow:hidden;border-radius:12px;margin-top:0;padding:9px}
+.heart{color:#333338;background:#f2f1ed;box-shadow:0 0 0 1px #0001}
+.heart.like{color:#bb3137}
+.active,button.active:hover,.play,.primary{color:#18150e;background:var(--gold);border-color:var(--gold)}
+.play:hover,.primary:hover{background:#ffe9bb}
+.stage{border-radius:14px;overflow:hidden}
+dialog::backdrop{background:#000b}
+@media(max-width:560px){.photo{margin-top:0;padding:7px}.hero .kicker{text-shadow:0 1px 5px #000}}
